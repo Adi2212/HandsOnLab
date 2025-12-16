@@ -1,0 +1,35 @@
+﻿<div>
+<form method="post" action="/Home/Add">
+
+    <table>
+        <tbody>
+            <tr>
+                <th>Product Name</th>
+                <td><input type="text" name="PName"  /></td>
+                <td>@Html.ValidationMessage("PName")</td>
+            </tr>
+
+                <tr>
+                    <th>Product Desc</th>
+                    <td><input type="text" name="PDesc" /></td>
+                    <td>@Html.ValidationMessage("PDesc")</td>
+                </tr>
+
+                <tr>
+                <th>Product Price</th>
+                <td><input type="text" name="PPrice"  /></td>
+                    <td>@Html.ValidationMessage("PPrice")</td>
+            </tr>
+
+                <tr>
+                    <th>Product Quantity</th>
+                    <td><input type="text" name="PQuantity" /></td>
+                    <td>@Html.ValidationMessage("PQuantity")</td>
+                </tr>
+
+                <tr><td><input type="submit" value="Add Product"
+                    </td></tr>
+         </tbody>
+    </table>
+</form>
+</div>

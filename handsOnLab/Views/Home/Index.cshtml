@@ -1,0 +1,51 @@
+﻿@model List<handsOnLab.Models.Student>
+@{
+    Layout = "~/Views/Shared/Master.cshtml";
+}
+<div style="float:right">
+    <a href="/Login/SignOut" class="btn btn-danger">LogOut</a>
+</div>
+<h1>Home</h1>
+
+<hr>
+<div class="table-responsive" style="margin:auto">
+    <a href="/Home/Create" class="btn btn-primary">Add new Record</a>
+    <center><h3>Students Table</h3></center>
+    <table class="table table-bordered">
+        <thead class="text-center fw-bolder">
+            <tr>
+                <td>No</td>
+                <td>Name</td>
+                <td>Age</td>
+                <td>Address</td>
+                <td>Email</td>
+                <td>Edit</td>
+                <td>Delete</td>
+</tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model)
+            {
+                <tr>
+            <td>@student.No</td>
+            <td>@student.Name</td>
+            <td>@student.Age</td>
+            <td>@student.Address</td>
+            <td>@student.Email</td>
+            <td>
+                        <center><a href="/Home/Edit/@student.No" class="btn btn-warning">Edit</a></center>
+                </td>
+                    <td>
+                        <center>
+                            <a class="btn btn-danger btn-sm"
+                               href="/Home/Delete/@student.No"
+                               onclick="return confirm('Are you sure you want to delete?')">
+                                Delete
+                            </a>
+                        </center>
+               </td>
+            </tr>
+            }
+</tbody>
+</table>
+</div>

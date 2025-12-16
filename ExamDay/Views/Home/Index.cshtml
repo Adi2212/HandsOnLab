@@ -1,0 +1,49 @@
+﻿@model List<ExamDay.Models.Product>
+@{
+    Layout = "~/Views/Shared/Master.cshtml";
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <div>
+       <a href="/Home/Add" class="btn btn-primary">Add Product</a>
+        </div>
+        <hr />
+   <table>
+       <thead>
+           <tr>
+               <td>PId</td>
+               <td>PName</td>
+               <td>PDesc</td>
+               <td>PPrice</td>
+               <td>PQuantity</td>
+               <td>Edit</td>
+               <td>Delete</td>
+           </tr>
+       </thead>
+       <tbody>
+            @foreach(var p in Model)
+            {
+                <tr>
+                    <td>@p.PId</td>
+                    <td>@p.PName</td>
+                    <td>@p.PDesc</td>
+                    <td>@p.PPrice</td>
+                    <td>@p.PQuantity</td>
+                    <td>
+                        <center><a href="/Home/Edit/@p.PId" class="btn btn-warning">Edit</a></center>
+                    </td>
+                    <td>
+                        <center>
+                            <a class="btn btn-danger"
+                               href="/Home/Delete/@p.PId"
+                               onclick="return confirm('Are you sure you want to delete?')">
+                                Delete
+                            </a>
+                        </center>
+                    </td>
+                </tr>
+            }
+        </tbody>
+   </table>
+</div>

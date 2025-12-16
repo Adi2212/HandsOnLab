@@ -1,0 +1,45 @@
+﻿@model ExamDay.Models.Product
+<div>
+    <form method="post" action="/Home/Edit">
+
+        <table>
+            <tbody>
+                <tr>
+                    <th>Product Name</th>
+                    <td><input type="text" name="PId" value="@Model.PId" readonly/></td>
+                   
+                </tr>
+
+                tr>
+            <th>Product Name</th>
+            <td><input type="text" name="PName" value="@Model.PName" /></td>
+            <td>@Html.ValidationMessage("PName")</td>
+            </tr>
+
+                <tr>
+                    <th>Product Desc</th>
+                    <td><input type="text" name="PDesc" value="@Model.PDesc" /></td>
+                    <td>@Html.ValidationMessage("PDesc")</td>
+                </tr>
+
+                <tr>
+                    <th>Product Price</th>
+                    <td><input type="text" name="PPrice" value="@Model.PPrice" /></td>
+                    <td>@Html.ValidationMessage("PPrice")</td>
+                </tr>
+
+                <tr>
+                    <th>Product Quantity</th> 
+                    <td><input type="text" name="PQuantity" value="@Model.PQuantity" /></td>
+                    <td>@Html.ValidationMessage("PQuantity")</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <input type="submit" value="Add Product"
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </form>
+</div>
